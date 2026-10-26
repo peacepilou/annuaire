@@ -17,6 +17,10 @@ export class PeopleService {
     this.load(); // le service n'est fabriqué qu'une fois : la liste ne se charge qu'une fois
   }
 
+  add(person: Person): void {
+    this.people.update((people) => [person, ...people]); // en tête de liste, et seulement en mémoire
+  }
+
   private async load(): Promise<void> {
     try {
       const response = await firstValueFrom(this.http.get<PeopleResponse>(this.url));
