@@ -3,9 +3,16 @@
 } @else if (peopleService.error(); as message) {
   <p class="error">{{ message }}</p>
 } @else {
+  <div class="filters">
+    <label for="search">Rechercher</label>
+    <input id="search" type="search" placeholder="Prénom ou nom" [formField]="filtersForm.search" />
+  </div>
+
   <section class="grid">
-    @for (person of peopleService.people(); track person.login.uuid) {
+    @for (person of visiblePeople(); track person.login.uuid) {
       <app-person-card [person]="person" />
+    } @empty {
+      <p>Aucune personne ne correspond à ta recherche.</p>
     }
   </section>
 }

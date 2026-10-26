@@ -1,13 +1,24 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { FormField, form } from '@angular/forms/signals';
 import { PeopleService } from '../people.service';
 import { PersonCard } from '../person-card/person-card';
 
 @Component({
-  imports: [PersonCard],
+  imports: [FormField, PersonCard],
   selector: 'app-people-list',
   styleUrl: './people-list.css',
   templateUrl: './people-list.html',
 })
 export class PeopleList {
   peopleService = inject(PeopleService);
+
+  filters = signal({ search: '' });
+  filtersForm = form(this.filters);
+
+  visiblePeople = computed(() => {
+    const search = this.filters().search.trim().toLowerCase();
+    return this.peopleService
+      .people()
+      .filter((p) => `${p.name.first} ${p.name.last}`.toLowerCase().includes(search));
+  });
 }
