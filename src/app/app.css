@@ -12,3 +12,13 @@
 .page {
   padding: 1.5rem 2rem;
 }
+
+.header nav {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.header a {
+  color: #fff;
+}

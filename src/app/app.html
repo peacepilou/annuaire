@@ -1,6 +1,10 @@
 <header class="header">
   <h1>Annuaire</h1>
   <p>{{ peopleService.people().length }} personnes</p>
+  <nav>
+    <a routerLink="/">Annuaire</a>
+    <a routerLink="/favoris">Favoris ({{ favorites.count() }})</a>
+  </nav>
 </header>
 
 <main class="page">

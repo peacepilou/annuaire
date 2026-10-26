@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
+import { FavoritesService } from '../favorites.service';
 import { PeopleService } from '../people.service';
 import { PersonCard } from '../person-card/person-card';
 
@@ -11,6 +12,7 @@ import { PersonCard } from '../person-card/person-card';
 })
 export class PeopleList {
   peopleService = inject(PeopleService);
+  favorites = inject(FavoritesService);
 
   filters = signal({ search: '' });
   filtersForm = form(this.filters);

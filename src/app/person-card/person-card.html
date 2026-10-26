@@ -1,4 +1,13 @@
 <article class="card">
+  <button
+    type="button"
+    class="star"
+    aria-label="Favori"
+    [attr.aria-pressed]="favorite()"
+    (click)="toggleFavorite.emit(person())"
+  >
+    {{ favorite() ? '★' : '☆' }}
+  </button>
   <a [routerLink]="['/personnes', person().login.uuid]">
     <img [src]="person().picture.large" [alt]="person().name.first + ' ' + person().name.last" />
     <h3>{{ person().name.first }} {{ person().name.last }}</h3>

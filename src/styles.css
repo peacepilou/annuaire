@@ -4,3 +4,13 @@ body {
   color: #1d1d1f;
   background: #f5f6f8;
 }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.error {
+  color: #b00020;
+}

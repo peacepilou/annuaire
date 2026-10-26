@@ -1,0 +1,19 @@
+<h2>Mes favoris</h2>
+
+@if (peopleService.loading()) {
+  <p>Chargement de l'annuaire…</p>
+} @else if (peopleService.error(); as message) {
+  <p class="error">{{ message }}</p>
+} @else {
+  <section class="grid">
+    @for (person of favoritePeople(); track person.login.uuid) {
+      <app-person-card
+        [person]="person"
+        [favorite]="true"
+        (toggleFavorite)="favorites.toggle($event.login.uuid)"
+      />
+    } @empty {
+      <p>Aucun favori pour l'instant : clique sur l'étoile ☆ d'une carte.</p>
+    }
+  </section>
+}

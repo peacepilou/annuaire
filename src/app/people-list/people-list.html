@@ -10,7 +10,11 @@
 
   <section class="grid">
     @for (person of visiblePeople(); track person.login.uuid) {
-      <app-person-card [person]="person" />
+      <app-person-card
+        [person]="person"
+        [favorite]="favorites.isFavorite(person.login.uuid)"
+        (toggleFavorite)="favorites.toggle($event.login.uuid)"
+      />
     } @empty {
       <p>Aucune personne ne correspond à ta recherche.</p>
     }
