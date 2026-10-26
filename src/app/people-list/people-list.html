@@ -1,0 +1,11 @@
+@if (peopleService.loading()) {
+  <p>Chargement de l'annuaire…</p>
+} @else if (peopleService.error(); as message) {
+  <p class="error">{{ message }}</p>
+} @else {
+  <section class="grid">
+    @for (person of peopleService.people(); track person.login.uuid) {
+      <app-person-card [person]="person" />
+    }
+  </section>
+}
