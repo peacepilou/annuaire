@@ -23,4 +23,11 @@ export class PeopleList {
       .people()
       .filter((p) => `${p.name.first} ${p.name.last}`.toLowerCase().includes(search));
   });
+
+  readonly pageSize = 10;
+  page = signal(1);
+  pageCount = computed(() => Math.max(1, Math.ceil(this.visiblePeople().length / this.pageSize)));
+  pagePeople = computed(() =>
+    this.visiblePeople().slice((this.page() - 1) * this.pageSize, this.page() * this.pageSize),
+  );
 }

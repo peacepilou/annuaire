@@ -5,11 +5,17 @@
 } @else {
   <div class="filters">
     <label for="search">Rechercher</label>
-    <input id="search" type="search" placeholder="Prénom ou nom" [formField]="filtersForm.search" />
+    <input
+      id="search"
+      type="search"
+      placeholder="Prénom ou nom"
+      [formField]="filtersForm.search"
+      (input)="page.set(1)"
+    />
   </div>
 
   <section class="grid">
-    @for (person of visiblePeople(); track person.login.uuid) {
+    @for (person of pagePeople(); track person.login.uuid) {
       <app-person-card
         [person]="person"
         [favorite]="favorites.isFavorite(person.login.uuid)"
@@ -19,4 +25,10 @@
       <p>Aucune personne ne correspond à ta recherche.</p>
     }
   </section>
+
+  <nav class="pagination" aria-label="Pages">
+    <button type="button" [disabled]="page() === 1" (click)="page.set(page() - 1)">Précédent</button>
+    <span>Page {{ page() }} / {{ pageCount() }}</span>
+    <button type="button" [disabled]="page() === pageCount()" (click)="page.set(page() + 1)">Suivant</button>
+  </nav>
 }
