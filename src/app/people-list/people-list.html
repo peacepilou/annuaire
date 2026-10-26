@@ -4,21 +4,25 @@
   <p class="error">{{ message }}</p>
 } @else {
   <div class="filters">
-    <label for="search">Rechercher</label>
-    <input
-      id="search"
-      type="search"
-      placeholder="Prénom ou nom"
-      [formField]="filtersForm.search"
-      (input)="page.set(1)"
-    />
+    <mat-form-field>
+      <mat-label>Rechercher</mat-label>
+      <input
+        matInput
+        type="search"
+        placeholder="Prénom ou nom"
+        [formField]="filtersForm.search"
+        (input)="page.set(1)"
+      />
+    </mat-form-field>
 
-    <label for="gender">Genre</label>
-    <select id="gender" [formField]="filtersForm.gender" (change)="page.set(1)">
-      <option value="all">Tous</option>
-      <option value="female">Femmes</option>
-      <option value="male">Hommes</option>
-    </select>
+    <mat-form-field>
+      <mat-label>Genre</mat-label>
+      <select matNativeControl [formField]="filtersForm.gender" (change)="page.set(1)">
+        <option value="all">Tous</option>
+        <option value="female">Femmes</option>
+        <option value="male">Hommes</option>
+      </select>
+    </mat-form-field>
   </div>
 
   <section class="grid">

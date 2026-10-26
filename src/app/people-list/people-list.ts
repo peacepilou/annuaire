@@ -1,11 +1,12 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormField, form } from '@angular/forms/signals';
+import { MatFormField, MatInput, MatLabel } from '@angular/material/input';
 import { FavoritesService } from '../favorites.service';
 import { PeopleService } from '../people.service';
 import { PersonCard } from '../person-card/person-card';
 
 @Component({
-  imports: [FormField, PersonCard],
+  imports: [FormField, MatFormField, MatInput, MatLabel, PersonCard],
   selector: 'app-people-list',
   styleUrl: './people-list.css',
   templateUrl: './people-list.html',
