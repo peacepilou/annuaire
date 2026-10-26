@@ -14,14 +14,16 @@ export class PeopleList {
   peopleService = inject(PeopleService);
   favorites = inject(FavoritesService);
 
-  filters = signal({ search: '' });
+  filters = signal({ search: '', gender: 'all' }); // gender : 'all', 'female' ou 'male'
   filtersForm = form(this.filters);
 
   visiblePeople = computed(() => {
     const search = this.filters().search.trim().toLowerCase();
+    const gender = this.filters().gender;
     return this.peopleService
       .people()
-      .filter((p) => `${p.name.first} ${p.name.last}`.toLowerCase().includes(search));
+      .filter((p) => `${p.name.first} ${p.name.last}`.toLowerCase().includes(search))
+      .filter((p) => gender === 'all' || p.gender === gender);
   });
 
   readonly pageSize = 10;

@@ -12,6 +12,13 @@
       [formField]="filtersForm.search"
       (input)="page.set(1)"
     />
+
+    <label for="gender">Genre</label>
+    <select id="gender" [formField]="filtersForm.gender" (change)="page.set(1)">
+      <option value="all">Tous</option>
+      <option value="female">Femmes</option>
+      <option value="male">Hommes</option>
+    </select>
   </div>
 
   <section class="grid">
