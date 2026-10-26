@@ -14,6 +14,24 @@
   border-radius: 50%;
 }
 
+/* Écran couché : la photo à gauche, le nom et les infos à droite */
+@media (orientation: landscape) {
+  .detail {
+    max-width: 720px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 2rem;
+  }
+
+  .detail img {
+    grid-row: span 2;
+  }
+
+  .detail h2 {
+    margin-top: 0;
+  }
+}
+
 dl {
   display: grid;
   grid-template-columns: max-content 1fr;

@@ -22,3 +22,12 @@
 .header a {
   color: #fff;
 }
+
+/* Au doigt : des liens de 48 px de haut, faciles à toucher */
+@media (pointer: coarse) {
+  .header a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+  }
+}
