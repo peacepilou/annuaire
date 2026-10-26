@@ -1,5 +1,7 @@
 <article class="card">
-  <img [src]="person().picture.large" [alt]="person().name.first + ' ' + person().name.last" />
-  <h3>{{ person().name.first }} {{ person().name.last }}</h3>
-  <p>{{ person().location.city }}</p>
+  <a [routerLink]="['/personnes', person().login.uuid]">
+    <img [src]="person().picture.large" [alt]="person().name.first + ' ' + person().name.last" />
+    <h3>{{ person().name.first }} {{ person().name.last }}</h3>
+    <p>{{ person().location.city }}</p>
+  </a>
 </article>

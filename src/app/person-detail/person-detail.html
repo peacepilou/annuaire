@@ -1,0 +1,24 @@
+<a routerLink="/">← Retour à l'annuaire</a>
+
+@if (peopleService.loading()) {
+  <p>Chargement de l'annuaire…</p>
+} @else if (person(); as p) {
+  <article class="detail">
+    <img [src]="p.picture.large" [alt]="p.name.first + ' ' + p.name.last" />
+    <h2>{{ p.name.first }} {{ p.name.last }}</h2>
+    <dl>
+      <dt>Âge</dt>
+      <dd>{{ p.dob.age }} ans</dd>
+      <dt>Email</dt>
+      <dd>{{ p.email }}</dd>
+      <dt>Téléphone</dt>
+      <dd>{{ p.phone }}</dd>
+      <dt>Portable</dt>
+      <dd>{{ p.cell }}</dd>
+      <dt>Ville</dt>
+      <dd>{{ p.location.city }}, {{ p.location.country }}</dd>
+    </dl>
+  </article>
+} @else {
+  <h2>Personne introuvable</h2>
+}
